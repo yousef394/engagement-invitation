@@ -98,7 +98,7 @@
             aria_open: 'افتح الدعوة',
             aria_zoom: 'تكبير كارت الدعوة',
             img_alt: 'كارت دعوة خطوبة مصطفى وندى — الجمعة 4 ديسمبر 2026 الساعة 7 مساءً، Royal Palace في منيا القمح',
-            whatsapp_share: 'يسعدنا دعوتكم لحضور حفل خطوبة مصطفى وندى 💍\nالجمعة 4 ديسمبر 2026 · الساعة 7 مساءً\nRoyal Palace – منيا القمح\n\nتفاصيل الدعوة:\n{url}',
+            whatsapp_share: 'يسعدنا دعوتكم لحضور خطوبة مصطفى وندى 💍\n\nالجمعة 4 ديسمبر 2026 · الساعة 7 مساءً\nRoyal Palace – منيا القمح\n\nتفاصيل الدعوة:\n{url}',
             cal_title: 'حفل خطوبة مصطفى وندى',
             cal_details: 'يسعدنا حضوركم حفل خطوبتنا.\nRoyal Palace – منيا القمح\nاللوكيشن: ' + 'https://maps.app.goo.gl/3GEeP31RPskGea4u9',
             // Card text
@@ -175,7 +175,7 @@
             aria_open: 'Open the invitation',
             aria_zoom: 'Enlarge the invitation card',
             img_alt: 'Engagement invitation card of Mostafa and Nada — Friday, 4 December 2026 at 7 PM, Royal Palace, Minya El-Qamh',
-            whatsapp_share: 'The Engagement Celebration of Mostafa & Nada 💍\nYou are warmly invited to celebrate with us.\n\nFriday, 4 December 2026 · 7:00 PM\nRoyal Palace – Minya El-Qamh\n\nView the invitation:\n{url}',
+            whatsapp_share: 'The Engagement Celebration of Mostafa & Nada 💍\n\nYou are warmly invited to celebrate with us.\n\nFriday, 4 December 2026 · 7:00 PM\nRoyal Palace – Minya El-Qamh\n\nView the invitation:\n{url}',
             cal_title: 'The Engagement Celebration of Mostafa & Nada',
             cal_details: 'We would be honoured by your presence.\nRoyal Palace – Minya El-Qamh\nLocation: ' + 'https://maps.app.goo.gl/3GEeP31RPskGea4u9',
             file: 'Mostafa_Nada_Invitation_English.jpg'
