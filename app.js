@@ -91,7 +91,6 @@
             download_card: 'تحميل الكارت',
             share_on_whatsapp: 'مشاركة عبر واتساب',
             cant_wait: 'ننتظركم لتكتمل فرحتنا',
-            designed_by: 'تصميم محمود صلاح',
             audio_tooltip: 'شغّل الموسيقى لتجربة أجمل 🎵',
             play_audio_error: 'اضغط على زر الموسيقى لتشغيل الأغنية 🎵',
             aria_music: 'تشغيل / إيقاف الموسيقى',
@@ -495,26 +494,6 @@
         dl.href = CARDS[lang];
         dl.setAttribute('download', T[lang].file);
     }
-
-    // On phones: open the share sheet so the card can be saved to Photos or sent directly
-    $('#download-btn').addEventListener('click', async (e) => {
-        if (!(isMobile && navigator.canShare)) return;          // normal download
-        e.preventDefault();
-        const l = lang;
-        try {
-            const blob = await (await fetch(CARDS[l])).blob();
-            const file = new File([blob], T[l].file, { type: 'image/jpeg' });
-            if (navigator.canShare({ files: [file] })) {
-                await navigator.share({ files: [file], title: T[l].cal_title });
-                return;
-            }
-        } catch (err) {
-            if (err && err.name === 'AbortError') return;       // user cancelled
-        }
-        const a = document.createElement('a');                   // fallback: plain download
-        a.href = CARDS[l]; a.download = T[l].file;
-        document.body.appendChild(a); a.click(); a.remove();
-    });
 
     /* ---------- Card: tilt + lightbox ---------- */
     const frame = $('#tilt-card');
