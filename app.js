@@ -98,7 +98,7 @@
             aria_open: 'افتح الدعوة',
             aria_zoom: 'تكبير كارت الدعوة',
             img_alt: 'كارت دعوة خطوبة مصطفى وندى — الجمعة 4 ديسمبر 2026 الساعة 7 مساءً، Royal Palace في منيا القمح',
-            whatsapp_share: 'يسعدنا دعوتكم لحضور خطوبة مصطفى وندى 💍\n\nالجمعة 4 ديسمبر 2026 · الساعة 7 مساءً\nRoyal Palace – منيا القمح\n\nتفاصيل الدعوة:\n{url}',
+            whatsapp_share: 'يسعدنا دعوتكم لحضور خطوبة مصطفى وندى 💍\n\nالجمعة 4 ديسمبر 2026 · الساعة 7 مساءً\nقاعة Royal Palace – منيا القمح \n\nتفاصيل الدعوة:\n{url}',
             cal_title: 'حفل خطوبة مصطفى وندى',
             cal_details: 'يسعدنا حضوركم حفل خطوبتنا.\nRoyal Palace – منيا القمح\nاللوكيشن: ' + 'https://maps.app.goo.gl/3GEeP31RPskGea4u9',
             // Card text
@@ -473,10 +473,35 @@
         if (lang === 'en') u.searchParams.set('lang', 'en');   // Arabic is the default
         return u.toString();
     }
-    function shareOnWhatsApp(e) {
-        if (e) e.preventDefault();
+    async function shareOnWhatsApp(e) {
+        e?.preventDefault();
+
         const text = T[lang].whatsapp_share.replace('{url}', shareLink());
-        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+
+        try {
+            const response = await fetch(CARDS[lang]);
+            const blob = await response.blob();
+            const file = new File([blob], T[lang].file, {
+                type: blob.type || 'image/jpeg'
+            });
+
+            if (navigator.canShare?.({ files: [file] })) {
+                await navigator.share({
+                    files: [file],
+                    text,
+                    title: T[lang].cal_title
+                });
+                return;
+            }
+        } catch (error) {
+            if (error?.name === 'AbortError') return;
+        }
+
+        window.open(
+            'https://wa.me/?text=' + encodeURIComponent(text),
+            '_blank',
+            'noopener'
+        );
     }
     $('#whatsapp-share-btn').addEventListener('click', shareOnWhatsApp);
     $('#whatsapp-float-btn').addEventListener('click', shareOnWhatsApp);
